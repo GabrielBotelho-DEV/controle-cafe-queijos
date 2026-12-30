@@ -1,5 +1,7 @@
 # ☕🧀 Gestão Café & Queijos
 
+![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript) ![Tailwind_CSS](https://img.shields.io/badge/Tailwind_CSS-3-06b6d4?logo=tailwindcss) ![Firebase](https://img.shields.io/badge/Firebase-Auth_+_Firestore-ffca28?logo=firebase) ![Vercel](https://img.shields.io/badge/Vercel-deploy-black?logo=vercel) ![License](https://img.shields.io/badge/License-MIT-green)
+
 Sistema web **mobile-first** para administrar duas operações **completamente separadas**: café e queijos. Feito em **Next.js App Router + TypeScript + Tailwind CSS**, com **Firebase Authentication**, **Cloud Firestore** e deploy na **Vercel**.
 
 > **Regra de ouro:** café e queijos nunca são misturados. Cada negócio tem menu, KPIs, formulários, tabelas, exportações e coleções próprias. O seletor de operação fica na sidebar (desktop) e no cabeçalho (mobile).
@@ -20,7 +22,7 @@ Sistema web **mobile-first** para administrar duas operações **completamente s
 - [Dados de teste](#-dados-de-teste)
 - [Plano Spark (sem custo)](#-plano-spark-sem-custo)
 - [Deploy na Vercel](#-deploy-na-vercel)
-- [Checklist antes de tornar o repositório público](#-checklist-antes-de-tornar-o-repositório-público)
+- [Repositório público — segurança](#-repositório-público--segurança)
 - [Scripts e solução de problemas](#-scripts-e-solução-de-problemas)
 
 ---
@@ -34,6 +36,7 @@ Sistema web **mobile-first** para administrar duas operações **completamente s
 - **Tema café/queijo** na tela de login, com CAPTCHA leve e botão de mostrar senha.
 - **Persistência da sessão** via Firebase Auth e opção de **salvar senha neste dispositivo**.
 - **Instalável como app** no Android e iPhone direto pelo navegador (PWA).
+- **Cards de cotação** de café e leite (valor, variação, fonte e atualização manual) na tela principal, via `/api/cotacoes`.
 
 ---
 
@@ -53,6 +56,7 @@ src/
   app/
     (app)/            # rotas autenticadas (cafe/, queijos/, configuracoes)
     api/captcha/      # CAPTCHA validado no servidor
+    api/cotacoes/     # Cotações de café e leite
     login/            # tela de acesso
   components/         # shell, UI, providers (service worker)
   lib/                # firebase, auth, firestore, formatação, CSV
@@ -249,14 +253,14 @@ Boas práticas: use filtros de período, evite várias abas abertas (cada listen
 
 ---
 
-## ✅ Checklist antes de tornar o repositório público
+## 🔒 Repositório público — segurança
 
-- [ ] Nenhum `.env`, `.env.local` ou arquivo `serviceAccount`/`adminsdk` no Git.
-- [ ] `.env.example` sem valores reais.
-- [ ] `CAPTCHA_SECRET` apenas no `.env.local` e na Vercel (tipo **Secret**).
-- [ ] Regras do Firestore publicadas com restrição por UID (recomendado).
-- [ ] Domínio da Vercel em **Authorized domains**.
-- [ ] Segredo rotacionado caso tenha sido compartilhado em chat/e-mail.
+O repositório é público. O código não contém segredos: nenhum `.env`, `.env.local` ou arquivo `serviceAccount`/`adminsdk` está no Git, o `.env.example` tem só os nomes das variáveis (sem valores) e o `CAPTCHA_SECRET` fica só no `.env.local` e na Vercel (tipo **Secret**).
+
+Confirme no Firebase:
+- Regras do Firestore publicadas com restrição por UID (recomendado).
+- Domínio da Vercel em **Authentication → Settings → Authorized domains**.
+- Se algum segredo já foi compartilhado em chat ou e-mail, rotacione o valor.
 
 ---
 
@@ -267,6 +271,7 @@ npm run dev        # desenvolvimento (http://localhost:3000)
 npm run build      # build de produção (validação para Vercel)
 npm start          # serve o build localmente
 npm run typecheck  # checagem TypeScript
+npm run lint       # lint do Next.js
 ```
 
 | Sintoma | Causa provável | Solução |
